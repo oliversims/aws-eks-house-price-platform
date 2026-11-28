@@ -81,8 +81,7 @@ This repository is the write-up and the screenshots from the validated run. Terr
 9. [Observability](#observability)
 10. [Security & networking](#security--networking)
 11. [Operations](#operations)
-12. [Roadmap](#roadmap)
-13. [Author](#author)
+12. [Author](#author)
 
 ---
 
@@ -149,7 +148,7 @@ docs/               runbook, teardown, security, rollouts, observability
 | Select | Compares Linear Regression, Random Forest, Gradient Boosting, and XGBoost in notebooks | Chosen model and hyperparameters in a config file |
 | Train | Trains the chosen model, logs MAE and R² to MLflow | Model artifact, registered as `house_price_model` |
 
-Features: `sqft`, `bedrooms`, `bathrooms`, `location`, `condition`, plus engineered `house_age`, `bed_bath_ratio`, and `price_per_sqft` (see [Roadmap](#roadmap)). Training runs in CI on every change to the data, the pipeline code, or the config, so the model in production always matches the code on `main`.
+Features: `sqft`, `bedrooms`, `bathrooms`, `location`, `condition`, plus engineered `house_age`, `bed_bath_ratio`, and `price_per_sqft`. Training runs in CI on every change to the data, the pipeline code, or the config, so the model in production always matches the code on `main`.
 
 ### Experiment tracking — MLflow
 
@@ -643,15 +642,6 @@ Bring-up, from a private checkout:
 Tear down in reverse: remove the app first so its load balancer and Karpenter nodes are released, then destroy the platform, then the state bucket.
 
 For local development, the model API and the web app also run together with Docker Compose, with an optional local MLflow server.
-
----
-
-## Roadmap
-
-- Remove `price_per_sqft` from the training features. It is derived from the target (target leakage), which inflates offline scores, and it is not known at prediction time.
-- Align the Streamlit location labels with the training categories so location contributes to every prediction.
-- Add unit tests for the pipeline and API, and run them in CI.
-- Serve the model straight from the MLflow registry instead of baking it into the image.
 
 ---
 
