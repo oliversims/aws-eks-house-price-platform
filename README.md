@@ -647,6 +647,6 @@ For local development, the model API and the web app also run together with Dock
 
 ## Author
 
-**Olivier Sims** — DevOps / Cloud Engineer · [github.com/oliversims](https://github.com/oliversims)
+**Olivier Sims** — MLOps / DevOps Engineer · [github.com/oliversims](https://github.com/oliversims)
 
 Designed, built, and operated end to end: infrastructure, pipelines, deployment, and monitoring on AWS.
